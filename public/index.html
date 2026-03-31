@@ -3,95 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Prem Kumar R. | AI & ML Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS (The Design) --- */
+        :root {
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-heavy: rgba(255, 255, 255, 0.07);
+            --accent: #00f2fe;
+            --secondary: #4facfe;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
-            font-family: 'Segoe UI', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f8f9fa;
-            color: #333;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #050505;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(79, 172, 254, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.05) 0%, transparent 40%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
         }
+
+        /* Glassmorphic Container */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            transition: transform 0.3s ease, border 0.3s ease;
+        }
+
+        .glass:hover { border: 1px solid rgba(0, 242, 254, 0.3); }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* Navigation */
         nav {
-            background: #2c3e50;
-            color: white;
-            padding: 1rem;
-            text-align: center;
-            font-weight: bold;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        header {
-            background: white;
-            padding: 100px 20px;
+        .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -1px; color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 40px;
             text-align: center;
-            border-bottom: 1px solid #ddd;
+            margin-bottom: 40px;
         }
-        h1 { margin: 0; font-size: 3rem; color: #2c3e50; }
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background: white;
+        .badge {
+            background: var(--glass-heavy);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        h1 { font-size: 4rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -2px; line-height: 1.1; }
+        .gradient-text {
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Section Grid */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 2.5rem; } }
+
+        .card { padding: 30px; }
+        h3 { margin-bottom: 15px; color: #fff; font-size: 1.4rem; }
+
+        /* Skills */
+        .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-item {
+            background: var(--glass-heavy);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        /* Project Items */
+        .project-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .project-item:last-child { border: 0; }
+        .project-name { font-weight: 600; color: var(--accent); }
+
+        /* Contact Form */
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, textarea {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 15px;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            color: #fff;
+            font-family: inherit;
         }
         button {
-            background: #3498db;
-            color: white;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            color: #000;
             border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 800;
             cursor: pointer;
-            font-size: 1rem;
+            transition: 0.3s;
         }
-        button:hover { background: #2980b9; }
-        #db-status { margin-top: 15px; font-weight: bold; color: #27ae60; }
-        footer { text-align: center; padding: 40px; color: #888; }
+        button:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); }
+
+        footer { text-align: center; padding: 60px 0; font-size: 0.8rem; opacity: 0.5; }
     </style>
 </head>
 <body>
 
-    <nav>COLLEGE SEMESTER PROJECT</nav>
-
-    <header>
-        <h1 id="name-tag">Loading Name...</h1>
-        <p>Full-Stack Developer | TiDB Cloud & Node.js</p>
-    </header>
-
     <div class="container">
-        <h2>About Me</h2>
-        <p>I am a college student building a clean, modern portfolio. This site is connected to a TiDB MySQL database!</p>
-        
-        <button onclick="checkDatabase()">Test Connection</button>
-        <p id="db-status"></p>
+        <nav>
+            <div class="logo">PK.AI</div>
+            <div class="skill-item">Available for Projects</div>
+        </nav>
+
+        <section class="hero glass">
+            <span class="badge">BSc AIML • Semester II • Kristu Jayanti</span>
+            <h1>I'm <span class="gradient-text">Prem Kumar R.</span></h1>
+            <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                Specializing in Artificial Intelligence and Machine Learning. 
+                Bridging the gap between robust backend architectures and intelligent data insights.
+            </p>
+        </section>
+
+        <div class="grid">
+            <div class="card glass">
+                <h3>The Vision</h3>
+                <p>Currently exploring Neural Networks and Statistical Computing at Kristu Jayanti College. My goal is to develop AI solutions that are not just powerful, but also accessible and ethically grounded.</p>
+                <div class="skill-list" style="margin-top: 20px;">
+                    <div class="skill-item">Deep Learning</div>
+                    <div class="skill-item">Data Mining</div>
+                    <div class="skill-item">Predictive Modeling</div>
+                </div>
+            </div>
+
+            <div class="card glass">
+                <h3>The Stack</h3>
+                <div class="skill-list">
+                    <div class="skill-item" style="color: var(--accent)">Node.js</div>
+                    <div class="skill-item" style="color: var(--accent)">Express</div>
+                    <div class="skill-item" style="color: var(--accent)">MySQL</div>
+                    <div class="skill-item" style="color: var(--accent)">MongoDB</div>
+                    <div class="skill-item">Python</div>
+                    <div class="skill-item">R Programming</div>
+                    <div class="skill-item">C/C++</div>
+                    <div class="skill-item">Pandas/NumPy</div>
+                    <div class="skill-item">Git</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card glass">
+                <h3>Current Projects</h3>
+                <div class="project-item">
+                    <div class="project-name">Sentimental Analysis Engine</div>
+                    <p style="font-size: 0.85rem; opacity: 0.7;">Using R to analyze social media trends for brand health.</p>
+                </div>
+                <div class="project-item">
+                    <div class="project-name">Smart Inventory System</div>
+                    <p style="font-size: 0.85rem; opacity: 0.7;">Node.js and MySQL application for real-time stock tracking.</p>
+                </div>
+                <div class="project-item">
+                    <div class="project-name">Portfolio CMS</div>
+                    <p style="font-size: 0.85rem; opacity: 0.7;">A glassmorphic dashboard built with TiDB Cloud.</p>
+                </div>
+            </div>
+
+            <div class="card glass">
+                <h3>Academic Track</h3>
+                <div class="project-item">
+                    <div class="project-name">BSc AIML</div>
+                    <p style="font-size: 0.85rem;">Kristu Jayanti College (Autonomous) | 2025 - 2028</p>
+                </div>
+                <div class="project-item">
+                    <div class="project-name">Full Stack Certification</div>
+                    <p style="font-size: 0.85rem;">Continuous learning via Node.js community.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="card glass" style="margin-bottom: 40px;">
+            <h3>Get In Touch</h3>
+            <p style="margin-bottom: 20px; font-size: 0.9rem; opacity: 0.7;">Feel free to reach out for collaborations or academic inquiries.</p>
+            <form id="msgForm">
+                <div class="grid" style="margin-bottom: 0;">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+                <button type="submit">SEND MESSAGE</button>
+            </form>
+            <div id="status" style="margin-top: 15px; text-align: center; font-weight: bold;"></div>
+        </section>
+
+        <footer>
+            Built with Node.js & TiDB Cloud • 2026 John Milton Portfolio
+        </footer>
     </div>
 
-    <footer>
-        <p>© 2026 My Semester Project</p>
-    </footer>
-
     <script>
-        /* --- JS (The Logic) --- */
-        // This runs when the page opens
-        window.onload = () => {
-            document.getElementById('name-tag').innerText = "Student Portfolio";
-        };
+        document.getElementById('msgForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('status');
+            status.style.color = "var(--accent)";
+            status.innerText = "Transmitting to TiDB...";
 
-        function checkDatabase() {
-            const status = document.getElementById('db-status');
-            status.innerText = "Checking...";
-            
-            // This calls your server (index.js)
-            fetch('/api/test')
-                .then(response => response.json())
-                .then(data => {
-                    status.innerText = "Database says: " + data.message;
-                })
-                .catch(err => {
-                    status.innerText = "Error: Server not running!";
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const response = await fetch('/api/message', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
                 });
-        }
+
+                if (response.ok) {
+                    status.style.color = "#27ae60";
+                    status.innerText = "✓ Success! Message stored in Cloud Vault.";
+                    document.getElementById('msgForm').reset();
+                } else {
+                    throw new Error();
+                }
+            } catch (err) {
+                status.style.color = "#ff4757";
+                status.innerText = "Connection failed. Check server status.";
+            }
+        };
     </script>
 </body>
 </html>
