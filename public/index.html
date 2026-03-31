@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        /* --- CSS (The Design) --- */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        nav {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header {
+            background: white;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        h1 { margin: 0; font-size: 3rem; color: #2c3e50; }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover { background: #2980b9; }
+        #db-status { margin-top: 15px; font-weight: bold; color: #27ae60; }
+        footer { text-align: center; padding: 40px; color: #888; }
+    </style>
+</head>
+<body>
+
+    <nav>COLLEGE SEMESTER PROJECT</nav>
+
+    <header>
+        <h1 id="name-tag">Loading Name...</h1>
+        <p>Full-Stack Developer | TiDB Cloud & Node.js</p>
+    </header>
+
+    <div class="container">
+        <h2>About Me</h2>
+        <p>I am a college student building a clean, modern portfolio. This site is connected to a TiDB MySQL database!</p>
+        
+        <button onclick="checkDatabase()">Test Connection</button>
+        <p id="db-status"></p>
+    </div>
+
+    <footer>
+        <p>© 2026 My Semester Project</p>
+    </footer>
+
+    <script>
+        /* --- JS (The Logic) --- */
+        // This runs when the page opens
+        window.onload = () => {
+            document.getElementById('name-tag').innerText = "Student Portfolio";
+        };
+
+        function checkDatabase() {
+            const status = document.getElementById('db-status');
+            status.innerText = "Checking...";
+            
+            // This calls your server (index.js)
+            fetch('/api/test')
+                .then(response => response.json())
+                .then(data => {
+                    status.innerText = "Database says: " + data.message;
+                })
+                .catch(err => {
+                    status.innerText = "Error: Server not running!";
+                });
+        }
+    </script>
+</body>
+</html>
